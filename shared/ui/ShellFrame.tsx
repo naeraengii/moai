@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
+import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
 interface ShellFrameProps {
@@ -28,8 +29,8 @@ export function ShellFrame({ sidebar, search, children }: ShellFrameProps) {
         }}
       >
         <div className="flex h-14 items-center justify-between border-b border-border px-5">
-          <Link href="/dashboard" className="text-lg font-bold tracking-tight">
-            MOAI
+          <Link href="/dashboard" className="text-foreground">
+            <Logo className="h-[18px] w-auto" />
           </Link>
           <button
             type="button"
@@ -62,8 +63,8 @@ export function ShellFrame({ sidebar, search, children }: ShellFrameProps) {
           >
             <Menu className="h-5 w-5" />
           </button>
-          <Link href="/dashboard" className="font-bold tracking-tight md:hidden">
-            MOAI
+          <Link href="/dashboard" className="shrink-0 text-foreground md:hidden">
+            <Logo className="h-4 w-auto" />
           </Link>
           <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-2">
             {search}
