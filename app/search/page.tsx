@@ -12,7 +12,7 @@ export const metadata = { title: "검색" };
 async function SearchResults({ searchParams }: Pick<Props, "searchParams">) {
   const q = normalizeQuery((await searchParams).q);
   if (!q) {
-    return <EmptyState title="검색어를 입력해 주세요." description="강의명이나 키워드로 강의를 찾을 수 있습니다." />;
+    return <EmptyState sticker="search" title="검색어를 입력해 주세요." description="강의명이나 키워드로 강의를 찾을 수 있습니다." />;
   }
 
   const lectures = await searchLectures(q);
@@ -25,6 +25,7 @@ async function SearchResults({ searchParams }: Pick<Props, "searchParams">) {
         <LectureGrid lectures={lectures} />
       ) : (
         <EmptyState
+          sticker="search"
           title={`'${q}'에 대한 검색 결과가 없습니다.`}
           description="다른 키워드로 검색하거나 카테고리에서 강의를 찾아보세요."
         />

@@ -1,15 +1,12 @@
 import type { Difficulty } from "@/shared/domain/types";
+import { Badge, type BadgeTone } from "./Badge";
 
-const styles: Record<Difficulty, string> = {
-  초급: "bg-[var(--level-beginner-soft)] text-[var(--level-beginner)]",
-  중급: "bg-[var(--level-intermediate-soft)] text-[var(--level-intermediate)]",
-  고급: "bg-[var(--level-advanced-soft)] text-[var(--level-advanced)]",
+const tone: Record<Difficulty, BadgeTone> = {
+  초급: "Positive",
+  중급: "Warning",
+  고급: "Critical",
 };
 
 export function DifficultyBadge({ level }: { level: Difficulty }) {
-  return (
-    <span className={`inline-flex rounded px-1.5 py-0.5 text-[11px] font-semibold ${styles[level]}`}>
-      {level}
-    </span>
-  );
+  return <Badge label={level} tone={tone[level]} />;
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { categorySticker } from "@/features/category/categorySticker";
 import { getCategoryTree, getSubCategory } from "@/features/category/server/getCategoryTree";
 import { EmptyState } from "@/features/lecture/components/EmptyState";
 import { LectureGrid } from "@/features/lecture/components/LectureGrid";
@@ -29,7 +30,7 @@ async function SubCategoryContent({ params }: Pick<Props, "params">) {
 
   return (
     <>
-      <PageHeading title={found.sub.name}>{found.main.name}</PageHeading>
+      <PageHeading title={found.sub.name} sticker={categorySticker(found.main.slug)}>{found.main.name}</PageHeading>
       {lectures.length > 0 ? (
         <LectureGrid lectures={lectures} />
       ) : (

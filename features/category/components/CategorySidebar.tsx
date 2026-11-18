@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutGrid } from "lucide-react";
+import { Icon } from "@/shared/ui/Icon";
 import type { CategoryTree } from "@/shared/domain/types";
 
 /** Main → sub category tree; highlights the current location (FR-CT-01~04). */
@@ -21,7 +21,7 @@ export function CategorySidebar({ tree }: { tree: CategoryTree[] }) {
         className={`flex items-center gap-2 ${itemClass(pathname === "/dashboard")}`}
         aria-current={pathname === "/dashboard" ? "page" : undefined}
       >
-        <LayoutGrid className="h-4 w-4" />
+        <Icon name="rows" size={20} />
         전체 강의
       </Link>
 

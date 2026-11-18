@@ -1,7 +1,8 @@
-import { ExternalLink } from "lucide-react";
 import type { Difficulty, Video } from "@/shared/domain/types";
 import { formatDuration, isPlaceholderVideo, watchUrl } from "@/shared/lib/youtube";
+import { ButtonLink } from "@/shared/ui/Button";
 import { DifficultyBadge } from "@/shared/ui/DifficultyBadge";
+import { Icon } from "@/shared/ui/Icon";
 
 /** Title, source (channel) and description under the player (FR-VW-06). */
 export function VideoInfo({ video, difficulty }: { video: Video; difficulty: Difficulty }) {
@@ -23,15 +24,16 @@ export function VideoInfo({ video, difficulty }: { video: Video; difficulty: Dif
           </a>
         </span>
         {!isPlaceholderVideo(video.youtubeVideoId) && (
-          <a
-            href={watchUrl(video.youtubeVideoId)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ml-auto inline-flex items-center gap-1 hover:text-accent"
-          >
-            YouTube에서 보기
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
+          <span className="ml-auto">
+            <ButtonLink
+              href={watchUrl(video.youtubeVideoId)}
+              variant="Secondary"
+              external
+              leftIcon={<Icon name="link" size={18} />}
+            >
+              YouTube에서 보기
+            </ButtonLink>
+          </span>
         )}
       </div>
       {video.description && (

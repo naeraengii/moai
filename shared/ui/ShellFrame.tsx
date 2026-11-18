@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
-import { Menu, X } from "lucide-react";
+import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -30,7 +30,7 @@ export function ShellFrame({ sidebar, search, children }: ShellFrameProps) {
       >
         <div className="flex h-14 items-center justify-between border-b border-border px-5">
           <Link href="/dashboard" className="text-foreground">
-            <Logo className="h-[18px] w-auto" />
+            <Logo className="h-[18px] w-[69px]" />
           </Link>
           <button
             type="button"
@@ -38,7 +38,7 @@ export function ShellFrame({ sidebar, search, children }: ShellFrameProps) {
             onClick={() => setMenuOpen(false)}
             aria-label="메뉴 닫기"
           >
-            <X className="h-5 w-5" />
+            <Icon name="close" size={24} />
           </button>
         </div>
         <div className="h-[calc(100%-3.5rem)] overflow-y-auto px-3 py-4">{sidebar}</div>
@@ -61,10 +61,10 @@ export function ShellFrame({ sidebar, search, children }: ShellFrameProps) {
             onClick={() => setMenuOpen(true)}
             aria-label="카테고리 메뉴 열기"
           >
-            <Menu className="h-5 w-5" />
+            <Icon name="list" size={24} />
           </button>
           <Link href="/dashboard" className="shrink-0 text-foreground md:hidden">
-            <Logo className="h-4 w-auto" />
+            <Logo className="h-4 w-[62px]" />
           </Link>
           <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-2">
             {search}

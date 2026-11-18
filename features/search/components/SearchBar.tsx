@@ -1,13 +1,15 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState, type FormEvent } from "react";
-import { Search } from "lucide-react";
+import { useRef, useState, type FormEvent } from "react";
+import { Icon } from "@/shared/ui/Icon";
 
 const MAX_QUERY_LENGTH = 50;
 
+/** MOZIP SearchField, Size=S: h 36, padding 12/8, radius 8, 16px icons, Label1-m; clear button when filled. */
 function SearchForm({ initialQuery }: { initialQuery: string }) {
   const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState(initialQuery);
 
   function onSubmit(e: FormEvent) {
@@ -17,18 +19,37 @@ function SearchForm({ initialQuery }: { initialQuery: string }) {
   }
 
   return (
-    <form role="search" onSubmit={onSubmit} className="relative w-full max-w-sm">
-      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+    <form
+      role="search"
+      onSubmit={onSubmit}
+      className="flex h-9 w-full max-w-[360px] items-center gap-2 rounded-[8px] border border-[var(--color-stroke-neutral-muted)] bg-[var(--color-bg-layer-default)] px-3 py-2 text-[color:var(--color-fg-neutral)] focus-within:border-[var(--color-bg-brand-solid)] focus-within:ring-2 focus-within:ring-[var(--color-bg-brand-solid)]/20"
+    >
+      <Icon name="search" size={16} className="text-[color:var(--color-fg-neutral-subtle)]" />
       <input
+        ref={inputRef}
         id="lecture-search"
-        type="search"
+        type="text"
+        enterKeyHint="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         maxLength={MAX_QUERY_LENGTH}
-        placeholder="강의명, 키워드 검색"
+        placeholder="강의명 또는 키워드를 검색해 주세요"
         aria-label="강의 검색"
-        className="h-9 w-full rounded-md border border-border bg-surface pl-9 pr-3 text-sm outline-none placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/25"
+        className="min-w-0 flex-1 bg-transparent text-[14px] leading-5 font-medium tracking-[-0.28px] text-ellipsis outline-none placeholder:text-[color:var(--color-fg-placeholder)]"
       />
+      {query && (
+        <button
+          type="button"
+          onClick={() => {
+            setQuery("");
+            inputRef.current?.focus();
+          }}
+          className="flex shrink-0 items-center justify-center text-[color:var(--color-fg-neutral-subtle)] hover:text-[color:var(--color-fg-neutral)]"
+          aria-label="검색어 지우기"
+        >
+          <Icon name="close" size={16} />
+        </button>
+      )}
     </form>
   );
 }

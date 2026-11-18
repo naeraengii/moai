@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Noto_Sans_KR } from "next/font/google";
+import localFont from "next/font/local";
 import { Suspense } from "react";
 import { CategorySidebar } from "@/features/category/components/CategorySidebar";
 import { getCategoryTree } from "@/features/category/server/getCategoryTree";
@@ -8,9 +8,12 @@ import { ShellFrame } from "@/shared/ui/ShellFrame";
 import { themeInitScript } from "@/shared/ui/ThemeToggle";
 import "./globals.css";
 
-const notoSansKr = Noto_Sans_KR({
-  variable: "--font-noto-sans-kr",
-  subsets: ["latin"],
+// Pretendard: the typeface used by the MOZIP design system.
+const pretendard = localFont({
+  src: "../node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2",
+  variable: "--font-pretendard",
+  weight: "45 920",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -22,7 +25,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const tree = await getCategoryTree();
 
   return (
-    <html lang="ko" className={`${notoSansKr.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="ko" className={`${pretendard.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

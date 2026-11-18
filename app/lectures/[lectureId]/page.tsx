@@ -39,7 +39,7 @@ async function LearningContent({ params }: Pick<Props, "params">) {
           <LearningView videos={videos} difficulty={lecture.difficulty} />
         </Suspense>
       ) : (
-        <EmptyState title="이 강의에는 아직 등록된 영상이 없습니다." />
+        <EmptyState sticker="empty" title="이 강의에는 아직 등록된 영상이 없습니다." />
       )}
     </>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { categorySticker } from "@/features/category/categorySticker";
 import { getCategoryTree, getMainCategory } from "@/features/category/server/getCategoryTree";
 import { LectureSections } from "@/features/lecture/components/LectureSections";
 import { getLectureSections } from "@/features/lecture/server/getLectures";
@@ -26,7 +27,7 @@ async function MainCategoryContent({ params }: Pick<Props, "params">) {
 
   return (
     <>
-      <PageHeading title={main.name} />
+      <PageHeading title={main.name} sticker={categorySticker(main.slug)} />
       <LectureSections mainSlug={main.slug} sections={sections} />
     </>
   );
