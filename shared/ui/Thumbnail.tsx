@@ -26,7 +26,7 @@ export function Thumbnail({ src, alt, className = "" }: ThumbnailProps) {
           onError={() => setFailed(true)}
         />
       ) : (
-        <div className="flex h-full w-full items-center justify-center text-accent/60" role="img" aria-label={alt}>
+        <div className="flex h-full w-full items-center justify-center text-brand" role="img" aria-label={alt}>
           <PlayCircle className="h-1/3 w-1/3" strokeWidth={1.25} />
         </div>
       )}

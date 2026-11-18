@@ -27,7 +27,7 @@ function SearchForm({ initialQuery }: { initialQuery: string }) {
         maxLength={MAX_QUERY_LENGTH}
         placeholder="강의명, 키워드 검색"
         aria-label="강의 검색"
-        className="h-9 w-full rounded-md border border-border bg-surface pl-9 pr-3 text-sm outline-none placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/20"
+        className="h-9 w-full rounded-md border border-border bg-surface pl-9 pr-3 text-sm outline-none placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/25"
       />
     </form>
   );
