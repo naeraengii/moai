@@ -8,7 +8,7 @@ import { Icon } from "@/shared/ui/Icon";
 export function VideoInfo({ video, difficulty }: { video: Video; difficulty: Difficulty }) {
   return (
     <div className="flex flex-col gap-3">
-      <h2 className="text-lg font-bold leading-snug text-balance">{video.title}</h2>
+      <h2 className="text-[18px] leading-[26px] font-semibold text-balance">{video.title}</h2>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
         <DifficultyBadge level={difficulty} />
         <span className="tabular-nums">{formatDuration(video.durationSec)}</span>

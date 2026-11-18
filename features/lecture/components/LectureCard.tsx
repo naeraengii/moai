@@ -17,7 +17,7 @@ export function LectureCard({ lecture }: { lecture: LectureCardData }) {
         className="transition-transform duration-200 group-hover:-translate-y-0.5"
       />
       <div className="flex flex-col gap-1.5 px-0.5">
-        <p className="line-clamp-2 text-[18px] leading-[26px] font-medium text-[color:var(--color-fg-neutral)]">{lecture.title}</p>
+        <p className="line-clamp-2 text-[16px] leading-6 font-medium text-[color:var(--color-fg-neutral)]">{lecture.title}</p>
         <div className="flex items-center gap-2">
           <DifficultyBadge level={lecture.difficulty} />
           <span className="text-[13px] text-[color:var(--color-fg-placeholder)] tabular-nums">영상 {lecture.videoCount}개</span>

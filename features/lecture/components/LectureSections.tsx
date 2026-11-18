@@ -17,7 +17,7 @@ export function LectureSections({ mainSlug, sections }: { mainSlug: string; sect
           {lectures.length > 0 ? (
             <LectureRow lectures={lectures} />
           ) : (
-            <p className="rounded-[8px] border border-dashed border-[var(--color-stroke-neutral-weak)] px-4 py-6 text-[14px] text-[color:var(--color-fg-placeholder)]">
+            <p className="rounded-[12px] bg-[var(--color-bg-neutral-weak)] px-4 py-6 text-[14px] text-[color:var(--color-fg-placeholder)]">
               아직 등록된 강의가 없습니다.
             </p>
           )}
