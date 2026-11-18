@@ -7,17 +7,16 @@ import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
 interface ShellFrameProps {
-  topNav: ReactNode;
   sidebar: ReactNode;
   search: ReactNode;
   children: ReactNode;
 }
 
 /**
- * AppShell (NFR-02), laid out like a docs site: header with logo, section nav and actions;
+ * AppShell (NFR-02), laid out like a docs site: header with logo and actions;
  * borderless sidebar; wide content column. On mobile the sidebar becomes a drawer.
  */
-export function ShellFrame({ topNav, sidebar, search, children }: ShellFrameProps) {
+export function ShellFrame({ sidebar, search, children }: ShellFrameProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -35,8 +34,7 @@ export function ShellFrame({ topNav, sidebar, search, children }: ShellFrameProp
           <Link href="/dashboard" className="shrink-0 text-[color:var(--color-fg-neutral)]" aria-label="MOAI 홈">
             <Logo className="h-4 w-[62px] md:h-5 md:w-[77px]" />
           </Link>
-          <div className="hidden flex-1 justify-center md:flex">{topNav}</div>
-          <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-2 md:ml-0 md:w-[340px] md:flex-none">
+          <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-2 md:w-[340px] md:flex-none">
             {search}
             <ThemeToggle />
           </div>
