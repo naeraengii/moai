@@ -7,7 +7,7 @@ import type { CategoryTree } from "@/shared/domain/types";
 const itemClass = (active: boolean) =>
   `block rounded-[8px] px-3 py-2.5 text-[15px] leading-5 transition-colors ${
     active
-      ? "bg-[var(--color-bg-disabled)] font-semibold text-[color:var(--color-fg-neutral)]"
+      ? "bg-[var(--color-bg-selected)] font-semibold text-[color:var(--color-fg-neutral)]"
       : "text-[color:var(--color-fg-neutral-muted)] hover:bg-[var(--color-bg-neutral-weak)]"
   }`;
 

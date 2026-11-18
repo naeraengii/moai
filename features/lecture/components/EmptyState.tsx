@@ -10,12 +10,12 @@ interface EmptyStateProps {
 }
 
 /**
- * MOZIP EmptyState layout (radius 12, padding 64/32, gap 12) on a neutral-weak fill without a stroke,
+ * MOZIP EmptyState layout (radius 12, padding 64/32, gap 12) with no fill or stroke,
  * with a sticker in place of the 56px icon slot. Used for FR-LL-04 and FR-SR-04.
  */
 export function EmptyState({ title, description, sticker = "empty", showDashboardLink = false }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center gap-3 rounded-[12px] bg-[var(--color-bg-neutral-weak)] px-8 py-14 text-center">
+    <div className="flex flex-col items-center gap-3 px-8 py-14 text-center">
       <Sticker name={sticker} size={72} />
       <div className="flex flex-col items-center gap-1 pt-1">
         <p className="text-[18px] leading-[26px] font-bold text-balance text-[color:var(--color-fg-neutral)]">

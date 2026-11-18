@@ -32,7 +32,7 @@ export function VideoList({ videos, currentId, onSelect }: VideoListProps) {
                 onClick={(e) => handleClick(e, video)}
                 aria-current={active ? "true" : undefined}
                 className={`flex gap-3 rounded-[12px] p-2 transition-colors ${
-                  active ? "bg-[var(--color-bg-disabled)]" : "hover:bg-[var(--color-bg-neutral-weak)]"
+                  active ? "bg-[var(--color-bg-selected)]" : "hover:bg-[var(--color-bg-neutral-weak)]"
                 }`}
               >
                 <span className="w-5 shrink-0 pt-1 text-right text-xs text-muted tabular-nums">

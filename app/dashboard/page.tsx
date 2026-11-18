@@ -22,9 +22,9 @@ export default async function DashboardPage() {
         {groups.map(({ main, sections }) => (
           <section key={main.id} className="flex flex-col gap-6">
             <div className="border-b border-[var(--color-stroke-neutral-muted)] pb-3">
-              <SectionHeader title={main.name} href={`/dashboard/${main.slug}`} />
+              <SectionHeader title={main.name} />
             </div>
-            <LectureSections mainSlug={main.slug} sections={sections} />
+            <LectureSections mainSlug={main.slug} sections={sections} showMoreLinks={false} />
           </section>
         ))}
       </div>

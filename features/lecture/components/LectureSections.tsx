@@ -3,7 +3,15 @@ import type { LectureSection } from "../server/getLectures";
 import { LectureRow } from "./LectureGrid";
 
 /** Sub-category sections, each with a card row and a "더보기" link to the sub-category page. */
-export function LectureSections({ mainSlug, sections }: { mainSlug: string; sections: LectureSection[] }) {
+export function LectureSections({
+  mainSlug,
+  sections,
+  showMoreLinks = true,
+}: {
+  mainSlug: string;
+  sections: LectureSection[];
+  showMoreLinks?: boolean;
+}) {
   return (
     <div className="flex flex-col gap-10">
       {sections.map(({ subCategory, lectures }) => (
@@ -11,7 +19,7 @@ export function LectureSections({ mainSlug, sections }: { mainSlug: string; sect
           <SectionHeader
             as="h3"
             title={subCategory.name}
-            href={`/dashboard/${mainSlug}/${subCategory.slug}`}
+            href={showMoreLinks ? `/dashboard/${mainSlug}/${subCategory.slug}` : undefined}
             linkLabel="더보기"
           />
           {lectures.length > 0 ? (
