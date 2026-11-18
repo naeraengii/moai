@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MOAI
 
-## Getting Started
+유튜브의 AI 무료 강의를 카테고리별로 모아 보여 주는 웹사이트입니다. 설계 문서는 `../소프트웨어공학_과제5/`에 있습니다.
 
-First, run the development server:
+- Next.js(App Router, Cache Components) + React + Tailwind CSS
+- Supabase PostgreSQL (개발: 로컬 Docker, 운영: Supabase Free 서울)
+- 배포: GitHub → Vercel Hobby (함수 리전 `icn1`)
+
+## 로컬 실행
+
+Docker Desktop을 켠 상태에서 실행합니다.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+supabase start                 # 로컬 DB (API :54321, DB :54322, Studio :54323)
+cp .env.local.example .env.local
+# supabase status 에 나오는 API URL과 anon key를 .env.local에 넣는다
+npm run dev                    # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+스키마나 예시 데이터를 바꾼 뒤에는 `supabase db reset`으로 다시 적용합니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 폴더 구조
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| 폴더 | 계층 | 내용 |
+|---|---|---|
+| `app/` | 프레젠테이션 | 라우트(`/dashboard`, `/dashboard/[main]`, `/dashboard/[main]/[sub]`, `/lectures/[lectureId]`, `/search`, `/api/search`) |
+| `features/` | 기능 | category, lecture, search, player 모듈 (각각 `components/`, `server/`) |
+| `data/` | 데이터 접근 | Category·Lecture·Video Repository (`'use cache'` + `cacheLife('hours')`) |
+| `shared/` | 공통 | 도메인 타입, Supabase 클라이언트, YouTube 유틸, 공용 UI |
+| `supabase/` | DB | `migrations/0001_init.sql`, `seed.sql` |
 
-## Learn More
+위 계층은 아래 계층만 import합니다.
 
-To learn more about Next.js, take a look at the following resources:
+## 강의 데이터
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`supabase/seed.sql`은 **자리 표시용 예시 데이터**입니다. `EXAMPLE`로 시작하는 영상 ID는 실제 영상이 아니며, 화면에는 "예시 영상입니다"로 표시됩니다. 실제 강의 목록으로 바꿀 때는 영상마다 퍼가기(Embed)가 허용되어 있는지 확인합니다.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 운영 배포
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Supabase Free 프로젝트 생성(리전 서울) → `supabase link` → `supabase db push` → 강의 데이터 입력
+2. GitHub 저장소를 Vercel에 연결하고 환경 변수 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`를 넣는다
+3. main에 push하면 자동 배포된다
+4. GitHub Secrets에 `SUPABASE_URL`, `SUPABASE_ANON_KEY`를 넣으면 `keepalive.yml`이 하루 한 번 운영 DB를 깨운다
