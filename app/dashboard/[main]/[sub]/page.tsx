@@ -30,7 +30,7 @@ async function SubCategoryContent({ params }: Pick<Props, "params">) {
 
   return (
     <>
-      <PageHeading title={found.sub.name} sticker={categorySticker(found.main.slug)}>{found.main.name}</PageHeading>
+      <PageHeading title={found.sub.name} sticker={categorySticker(found.main.slug, found.sub.slug)} />
       {lectures.length > 0 ? (
         <LectureGrid lectures={lectures} />
       ) : (

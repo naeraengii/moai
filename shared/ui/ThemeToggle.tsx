@@ -19,11 +19,11 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="shrink-0 rounded-md p-2 text-muted hover:bg-accent-soft hover:text-foreground"
+      className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-bg-neutral-weak)] text-[color:var(--color-fg-neutral)] transition-colors hover:bg-[var(--color-bg-disabled)]"
       aria-label="라이트·다크 모드 전환"
     >
-      <Sun className="h-4 w-4 dark:hidden" />
-      <Moon className="hidden h-4 w-4 dark:block" />
+      <Sun className="h-[18px] w-[18px] dark:hidden" />
+      <Moon className="hidden h-[18px] w-[18px] dark:block" />
     </button>
   );
 }

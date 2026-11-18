@@ -15,7 +15,7 @@ export function Thumbnail({ src, alt, className = "" }: ThumbnailProps) {
   const showImage = src && !failed;
 
   return (
-    <div className={`relative aspect-video w-full overflow-hidden rounded-md bg-placeholder ${className}`}>
+    <div className={`relative aspect-video w-full overflow-hidden rounded-[16px] bg-placeholder ${className}`}>
       {showImage ? (
         // eslint-disable-next-line @next/next/no-img-element -- plain <img> keeps Vercel image optimization quota unused
         <img

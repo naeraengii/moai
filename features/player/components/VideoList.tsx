@@ -31,8 +31,8 @@ export function VideoList({ videos, currentId, onSelect }: VideoListProps) {
                 href={`?v=${encodeURIComponent(video.youtubeVideoId)}`}
                 onClick={(e) => handleClick(e, video)}
                 aria-current={active ? "true" : undefined}
-                className={`flex gap-3 rounded-md p-2 transition-colors ${
-                  active ? "bg-accent-soft" : "hover:bg-accent-soft/50"
+                className={`flex gap-3 rounded-[12px] p-2 transition-colors ${
+                  active ? "bg-[var(--color-bg-disabled)]" : "hover:bg-[var(--color-bg-neutral-weak)]"
                 }`}
               >
                 <span className="w-5 shrink-0 pt-1 text-right text-xs text-muted tabular-nums">
@@ -42,7 +42,7 @@ export function VideoList({ videos, currentId, onSelect }: VideoListProps) {
                   <Thumbnail src={thumbnailUrl(video.youtubeVideoId)} alt="" />
                 </div>
                 <div className="flex min-w-0 flex-col gap-1">
-                  <p className={`line-clamp-2 text-sm leading-5 ${active ? "font-semibold text-accent" : ""}`}>
+                  <p className={`line-clamp-2 text-sm leading-5 ${active ? "font-semibold" : ""}`}>
                     {video.title}
                   </p>
                   <span className="text-xs text-muted tabular-nums">{formatDuration(video.durationSec)}</span>

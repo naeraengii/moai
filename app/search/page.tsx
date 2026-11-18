@@ -18,9 +18,7 @@ async function SearchResults({ searchParams }: Pick<Props, "searchParams">) {
   const lectures = await searchLectures(q);
   return (
     <>
-      <PageHeading title={`'${q}' 검색 결과`}>
-        강의 <span className="tabular-nums">{lectures.length}</span>개
-      </PageHeading>
+      <PageHeading title={`'${q}' 검색 결과`} />
       {lectures.length > 0 ? (
         <LectureGrid lectures={lectures} />
       ) : (

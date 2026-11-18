@@ -18,11 +18,11 @@ export function EmptyState({ title, description, sticker = "empty", showDashboar
     <div className="flex flex-col items-center gap-3 rounded-[12px] border border-[var(--color-stroke-neutral-weak)] bg-[var(--color-bg-layer-default)] px-8 py-16 text-center">
       <Sticker name={sticker} size={88} />
       <div className="flex flex-col items-center gap-1 pt-1">
-        <p className="text-[20px] leading-7 font-bold tracking-[-0.4px] text-balance text-[color:var(--color-fg-neutral)]">
+        <p className="text-[20px] leading-7 font-bold text-balance text-[color:var(--color-fg-neutral)]">
           {title}
         </p>
         {description && (
-          <p className="max-w-md text-[15px] leading-[22px] tracking-[-0.3px] text-[color:var(--color-fg-neutral-muted)]">
+          <p className="max-w-md text-[15px] leading-[22px] text-[color:var(--color-fg-neutral-muted)]">
             {description}
           </p>
         )}

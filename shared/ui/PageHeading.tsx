@@ -1,29 +1,22 @@
-import type { ReactNode } from "react";
 import { Sticker, type StickerName } from "./Sticker";
 
-/** MOZIP PageHeader title block: Title3-b (28/38) + Body2-r description. */
-export function PageHeading({
-  title,
-  sticker,
-  children,
-}: {
-  title: string;
-  sticker?: StickerName;
-  children?: ReactNode;
-}) {
+/** Page title in the docs-site style: large title with a category sticker, no subtitle. */
+export function PageHeading({ title, sticker }: { title: string; sticker?: StickerName }) {
   return (
-    <div className="mb-8 flex items-center gap-4">
-      {sticker && <Sticker name={sticker} size={64} />}
-      <div className="flex min-w-0 flex-col gap-1">
-        <h1 className="text-[28px] leading-[38px] font-bold tracking-[-0.56px] text-balance text-[color:var(--color-fg-neutral)]">
-          {title}
-        </h1>
-        {children && (
-          <p className="text-[15px] leading-[22px] tracking-[-0.3px] text-[color:var(--color-fg-neutral-muted)]">
-            {children}
-          </p>
-        )}
-      </div>
+    <div className="mb-10 flex items-center gap-4 md:mb-14 md:gap-5">
+      {sticker && (
+        <>
+          <span className="flex md:hidden">
+            <Sticker name={sticker} size={64} />
+          </span>
+          <span className="hidden md:flex">
+            <Sticker name={sticker} size={84} />
+          </span>
+        </>
+      )}
+      <h1 className="min-w-0 text-[36px] leading-[1.2] font-semibold text-balance text-[color:var(--color-fg-neutral)] md:text-[52px]">
+        {title}
+      </h1>
     </div>
   );
 }

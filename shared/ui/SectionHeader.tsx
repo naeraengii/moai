@@ -15,13 +15,13 @@ export function SectionHeader({
 }) {
   return (
     <div className="flex items-center gap-4">
-      <Heading className="min-w-0 flex-1 text-[20px] leading-7 font-semibold tracking-[-0.4px] text-[color:var(--color-fg-neutral)]">
+      <Heading className="min-w-0 flex-1 text-[20px] leading-7 font-semibold text-[color:var(--color-fg-neutral)]">
         {title}
       </Heading>
       {href && (
         <Link
           href={href}
-          className="flex shrink-0 items-center gap-0.5 text-[15px] leading-[22px] font-medium tracking-[-0.3px] text-[color:var(--color-fg-neutral-subtle)] hover:text-[color:var(--color-fg-neutral)]"
+          className="flex shrink-0 items-center gap-0.5 text-[15px] leading-[22px] font-medium text-[color:var(--color-fg-neutral-subtle)] hover:text-[color:var(--color-fg-neutral)]"
         >
           {linkLabel}
           <Icon name="chevron-right" size={24} />

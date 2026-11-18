@@ -17,7 +17,7 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <PageHeading title="전체 강의" sticker="bookmark">카테고리별로 모은 AI 무료 강의입니다.</PageHeading>
+      <PageHeading title="전체 강의" sticker="all" />
       <div className="flex flex-col gap-14">
         {groups.map(({ main, sections }) => (
           <section key={main.id} className="flex flex-col gap-6">

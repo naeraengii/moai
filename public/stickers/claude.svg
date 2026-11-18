@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none"><defs><filter id="sticker" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+<feMorphology in="SourceAlpha" operator="dilate" radius="6.5" result="grow"/>
+<feGaussianBlur in="grow" stdDeviation="1.6" result="soft"/>
+<feComponentTransfer in="soft" result="edge"><feFuncA type="linear" slope="6" intercept="-2"/></feComponentTransfer>
+<feFlood flood-color="#fff"/><feComposite in2="edge" operator="in" result="white"/>
+<feGaussianBlur in="edge" stdDeviation="1.2" result="sb"/><feOffset in="sb" dy="1.2" result="so"/>
+<feFlood flood-color="#000" flood-opacity="0.16"/><feComposite in2="so" operator="in" result="shadow"/>
+<feMerge><feMergeNode in="shadow"/><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter></defs><g filter="url(#sticker)"><path d="M28 18H68A14 14 0 0 1 82 32V54A14 14 0 0 1 68 68H44L26 80L28 68A14 14 0 0 1 14 54V32A14 14 0 0 1 28 18Z" fill="#1F2124" stroke-linejoin="round" stroke="#000" stroke-width="0.7"/><path d="M46 28Q46 43 61 43Q46 43 46 58Q46 43 31 43Q46 43 46 28Z" fill="#00CE67" stroke-linejoin="round" /><path d="M66 24Q66 30 72 30Q66 30 66 36Q66 30 60 30Q66 30 66 24Z" fill="#7BE7A9" stroke-linejoin="round" /></g></svg>

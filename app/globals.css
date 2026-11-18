@@ -82,8 +82,8 @@
   --color-palette-blue-950: #1b2530;
 
   /* Semantic tokens (light) */
-  --background: var(--color-palette-gray-50);
-  --surface: var(--color-palette-static-white);
+  --background: var(--color-palette-static-white);
+  --surface: var(--color-palette-gray-50);
   --sidebar: var(--color-palette-static-white);
   --foreground: var(--color-palette-gray-900);
   --muted: var(--color-palette-gray-500);
@@ -167,7 +167,29 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-placeholder: var(--placeholder);
-  --font-sans: var(--font-pretendard), "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-sans: var(--font-pretendard), "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-pretendard), "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  }
+
+  /* -2.5% tracking on every element, computed from that element's own font size */
+  *,
+  ::before,
+  ::after {
+    letter-spacing: -0.025em;
+  }
+
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    letter-spacing: -0.025em; /* preflight sets inherit; keep it relative to the control's own size */
+  }
 }
 
 body {

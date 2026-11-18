@@ -22,7 +22,7 @@ function SearchForm({ initialQuery }: { initialQuery: string }) {
     <form
       role="search"
       onSubmit={onSubmit}
-      className="flex h-9 w-full max-w-[360px] items-center gap-2 rounded-[8px] border border-[var(--color-stroke-neutral-muted)] bg-[var(--color-bg-layer-default)] px-3 py-2 text-[color:var(--color-fg-neutral)] focus-within:border-[var(--color-bg-brand-solid)] focus-within:ring-2 focus-within:ring-[var(--color-bg-brand-solid)]/20"
+      className="flex h-9 w-full min-w-0 max-w-[360px] items-center gap-2 rounded-[8px] border border-[var(--color-stroke-neutral-muted)] bg-[var(--color-bg-layer-default)] px-3 py-2 text-[color:var(--color-fg-neutral)] focus-within:border-[var(--color-bg-brand-solid)] focus-within:ring-2 focus-within:ring-[var(--color-bg-brand-solid)]/20"
     >
       <Icon name="search" size={16} className="text-[color:var(--color-fg-neutral-subtle)]" />
       <input
@@ -35,7 +35,7 @@ function SearchForm({ initialQuery }: { initialQuery: string }) {
         maxLength={MAX_QUERY_LENGTH}
         placeholder="강의명 또는 키워드를 검색해 주세요"
         aria-label="강의 검색"
-        className="min-w-0 flex-1 bg-transparent text-[14px] leading-5 font-medium tracking-[-0.28px] text-ellipsis outline-none placeholder:text-[color:var(--color-fg-placeholder)]"
+        className="min-w-0 flex-1 bg-transparent text-[14px] leading-5 font-medium text-ellipsis outline-none placeholder:text-[color:var(--color-fg-placeholder)]"
       />
       {query && (
         <button

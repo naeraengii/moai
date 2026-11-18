@@ -13,7 +13,7 @@ const tones: Record<BadgeTone, string> = {
 export function Badge({ label, tone = "Brand" }: { label: string; tone?: BadgeTone }) {
   return (
     <span
-      className={`inline-flex h-6 shrink-0 items-center rounded-[4px] px-2 text-[12px] leading-4 font-semibold tracking-[-0.24px] whitespace-nowrap ${tones[tone]}`}
+      className={`inline-flex h-6 shrink-0 items-center rounded-[4px] px-2 text-[12px] leading-4 font-semibold whitespace-nowrap ${tones[tone]}`}
     >
       {label}
     </span>
