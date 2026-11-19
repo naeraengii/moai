@@ -1,6 +1,6 @@
 # MOAI
 
-유튜브의 AI 무료 강의를 카테고리별로 모아 보여 주는 웹사이트입니다. 설계 문서는 `../소프트웨어공학_과제5/`에 있습니다.
+유튜브의 AI 무료 강의를 카테고리별로 모아 보여 주는 웹사이트입니다.
 
 - Next.js(App Router, Cache Components) + React + Tailwind CSS
 - Supabase PostgreSQL (개발: 로컬 Docker, 운영: Supabase Free 서울)
