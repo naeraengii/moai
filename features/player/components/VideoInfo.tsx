@@ -51,7 +51,7 @@ export function VideoInfo({ video }: { video: Video }) {
         )}
       </div>
       {video.description && (
-        <p className="rounded-[12px] bg-[var(--color-bg-neutral-weak)] p-4 text-[14px] leading-6 whitespace-pre-line text-[color:var(--color-fg-neutral-muted)]">
+        <p className="text-[15px] leading-6 whitespace-pre-line text-[color:var(--color-fg-neutral-muted)]">
           {video.description}
         </p>
       )}
