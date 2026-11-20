@@ -16,7 +16,7 @@ function YouTubeLogo() {
   );
 }
 
-/** Title, source (channel) and description under the player (FR-VW-06). */
+/** Title and source (channel) under the player (FR-VW-06). */
 export function VideoInfo({ video }: { video: Video }) {
   return (
     <div className="flex flex-col gap-4">
@@ -50,11 +50,6 @@ export function VideoInfo({ video }: { video: Video }) {
           </ButtonLink>
         )}
       </div>
-      {video.description && (
-        <p className="text-[15px] leading-6 whitespace-pre-line text-[color:var(--color-fg-neutral-muted)]">
-          {video.description}
-        </p>
-      )}
     </div>
   );
 }
