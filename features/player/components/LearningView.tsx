@@ -62,7 +62,7 @@ function LearningLayout({ lecture, videos, current, onSelect }: LearningLayoutPr
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px]">
         <div id="player" className="flex min-w-0 scroll-mt-24 flex-col gap-6">
           <YouTubePlayer youtubeVideoId={current.youtubeVideoId} title={current.title} />
-          <VideoInfo video={current} order={index + 1} total={videos.length} />
+          <VideoInfo video={current} />
           <nav aria-label="영상 이동" className="flex flex-col gap-3 sm:flex-row">
             <StepLink video={videos[index - 1]} direction="prev" onSelect={onSelect} />
             <StepLink video={videos[index + 1]} direction="next" onSelect={onSelect} />

@@ -31,3 +31,11 @@ export function formatTotalDuration(totalSec: number): string {
   const m = Math.round((totalSec % 3600) / 60);
   return h > 0 ? `${h}시간 ${m}분` : `${m}분`;
 }
+
+/** Video length in words, e.g. "20분 42초" or "1시간 2분 5초". */
+export function formatDurationKo(totalSec: number): string {
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  return [h && `${h}시간`, m && `${m}분`, (s || totalSec === 0) && `${s}초`].filter(Boolean).join(" ");
+}

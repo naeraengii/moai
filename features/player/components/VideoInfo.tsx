@@ -1,5 +1,5 @@
 import type { Video } from "@/shared/domain/types";
-import { formatDuration, isPlaceholderVideo, watchUrl } from "@/shared/lib/youtube";
+import { formatDurationKo, isPlaceholderVideo, watchUrl } from "@/shared/lib/youtube";
 import { Avatar } from "@/shared/ui/Avatar";
 import { ButtonLink } from "@/shared/ui/Button";
 
@@ -17,12 +17,12 @@ function YouTubeLogo() {
 }
 
 /** Title, source (channel) and description under the player (FR-VW-06). */
-export function VideoInfo({ video, order, total }: { video: Video; order: number; total: number }) {
+export function VideoInfo({ video }: { video: Video }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
         <p className="text-[13px] font-medium text-[color:var(--color-fg-brand)] tabular-nums">
-          {order}강 / {total}강 · {formatDuration(video.durationSec)}
+          {formatDurationKo(video.durationSec)}
         </p>
         <h2 className="text-[20px] leading-[28px] font-semibold text-balance">{video.title}</h2>
       </div>
