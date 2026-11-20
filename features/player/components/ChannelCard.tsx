@@ -23,9 +23,6 @@ export function ChannelCard({
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <p className="text-[12px] font-medium text-[color:var(--color-fg-neutral-subtle)]">이 영상을 만든 채널</p>
           <h2 className="truncate text-[17px] leading-6 font-bold">{channel.name}</h2>
-          <p className="text-[13px] text-[color:var(--color-fg-neutral-subtle)] tabular-nums">
-            MOAI에 있는 영상 {videos.length}개
-          </p>
         </div>
         <a
           href={channel.youtubeChannelUrl}
@@ -41,12 +38,12 @@ export function ChannelCard({
       {others.length > 0 ? (
         <div className="flex flex-col gap-3">
           <h3 className="text-[14px] font-semibold text-[color:var(--color-fg-neutral-muted)]">이 채널의 다른 영상</h3>
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="-mx-3 grid gap-1 sm:grid-cols-2">
             {others.map((v) => (
               <li key={v.youtubeVideoId} className="min-w-0">
                 <Link
                   href={`/lectures/${v.lectureId}?v=${encodeURIComponent(v.youtubeVideoId)}`}
-                  className="group flex items-center gap-3 rounded-[10px] p-1.5 transition-colors hover:bg-[var(--color-bg-neutral-weak)]"
+                  className="group flex items-center gap-3 rounded-[12px] px-3 py-2.5 transition-colors hover:bg-[var(--color-bg-neutral-weak)]"
                 >
                   <span className="relative w-[104px] shrink-0">
                     {/* eslint-disable-next-line @next/next/no-img-element -- plain <img> keeps Vercel image optimization quota unused */}

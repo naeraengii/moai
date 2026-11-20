@@ -20,11 +20,3 @@ export async function getLectureSections(main: CategoryTree): Promise<LectureSec
   }));
 }
 
-/** Other lectures to suggest after this one: same sub-category first, then the rest of its main category. */
-export async function getRelatedLectures(main: CategoryTree, subCategoryId: number, lectureId: number, limit = 4) {
-  const cards = (await findAllCards()).filter((c) => c.id !== lectureId);
-  const sameSub = cards.filter((c) => c.subCategoryId === subCategoryId);
-  const subIds = new Set(main.subCategories.map((s) => s.id));
-  const sameMain = cards.filter((c) => c.subCategoryId !== subCategoryId && subIds.has(c.subCategoryId));
-  return [...sameSub, ...sameMain].slice(0, limit);
-}
