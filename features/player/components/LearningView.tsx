@@ -1,10 +1,11 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import type { Lecture, Video } from "@/shared/domain/types";
+import type { ChannelVideo, Lecture, Video } from "@/shared/domain/types";
 import { formatTotalDuration } from "@/shared/lib/youtube";
 import { DifficultyBadge } from "@/shared/ui/DifficultyBadge";
 import { Icon } from "@/shared/ui/Icon";
+import { ChannelCard } from "./ChannelCard";
 import { VideoInfo } from "./VideoInfo";
 import { VideoList } from "./VideoList";
 import { YouTubePlayer } from "./YouTubePlayer";
@@ -13,11 +14,12 @@ interface LearningLayoutProps {
   lecture: Lecture;
   videos: Video[];
   current: Video;
+  channelVideos: Record<number, ChannelVideo[]>;
   onSelect?: (video: Video) => void;
 }
 
 /** Lecture header on top; player and info on the left; sticky playlist on the right (below on mobile). */
-function LearningLayout({ lecture, videos, current, onSelect }: LearningLayoutProps) {
+function LearningLayout({ lecture, videos, current, channelVideos, onSelect }: LearningLayoutProps) {
   const totalSec = videos.reduce((sum, v) => sum + v.durationSec, 0);
 
   return (
@@ -41,6 +43,11 @@ function LearningLayout({ lecture, videos, current, onSelect }: LearningLayoutPr
         <div id="player" className="flex min-w-0 scroll-mt-24 flex-col gap-6">
           <YouTubePlayer youtubeVideoId={current.youtubeVideoId} title={current.title} />
           <VideoInfo video={current} />
+          <ChannelCard
+            channel={current.channel}
+            videos={channelVideos[current.channel.id] ?? []}
+            currentVideoId={current.youtubeVideoId}
+          />
         </div>
         <aside className="min-w-0 lg:sticky lg:top-[92px] lg:self-start">
           <VideoList videos={videos} current={current} onSelect={onSelect} />
@@ -50,11 +57,17 @@ function LearningLayout({ lecture, videos, current, onSelect }: LearningLayoutPr
   );
 }
 
+interface LearningViewProps {
+  lecture: Lecture;
+  videos: Video[];
+  channelVideos: Record<number, ChannelVideo[]>;
+}
+
 /**
  * Reads the current video from ?v= in the browser only, so the page itself stays static.
  * Switching videos only replaces the URL; there is no server request (FR-VW-05).
  */
-export function LearningView({ lecture, videos }: { lecture: Lecture; videos: Video[] }) {
+export function LearningView({ lecture, videos, channelVideos }: LearningViewProps) {
   const searchParams = useSearchParams();
   const v = searchParams.get("v");
   const current = videos.find((video) => video.youtubeVideoId === v) ?? videos[0];
@@ -67,10 +80,10 @@ export function LearningView({ lecture, videos }: { lecture: Lecture; videos: Vi
     if (player && player.getBoundingClientRect().top < 0) player.scrollIntoView({ behavior: "smooth" });
   }
 
-  return <LearningLayout lecture={lecture} videos={videos} current={current} onSelect={select} />;
+  return <LearningLayout lecture={lecture} videos={videos} current={current} channelVideos={channelVideos} onSelect={select} />;
 }
 
 /** Static fallback before ?v= is known: first video selected. */
-export function LearningViewFallback({ lecture, videos }: { lecture: Lecture; videos: Video[] }) {
-  return <LearningLayout lecture={lecture} videos={videos} current={videos[0]} />;
+export function LearningViewFallback({ lecture, videos, channelVideos }: LearningViewProps) {
+  return <LearningLayout lecture={lecture} videos={videos} current={videos[0]} channelVideos={channelVideos} />;
 }

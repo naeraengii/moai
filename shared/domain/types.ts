@@ -57,3 +57,13 @@ export interface LectureDetail {
   subCategory: SubCategory;
   videos: Video[];
 }
+
+/** A video as listed under its channel, with the lecture it belongs to. */
+export interface ChannelVideo {
+  channelId: number;
+  lectureId: number;
+  lectureTitle: string;
+  youtubeVideoId: string;
+  title: string;
+  durationSec: number;
+}

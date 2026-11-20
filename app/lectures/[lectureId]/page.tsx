@@ -7,7 +7,7 @@ import { LectureGrid } from "@/features/lecture/components/LectureGrid";
 import { getRelatedLectures } from "@/features/lecture/server/getLectures";
 import { Breadcrumb } from "@/features/player/components/Breadcrumb";
 import { LearningView, LearningViewFallback } from "@/features/player/components/LearningView";
-import { getAllLectureIds, getLectureWithVideos } from "@/features/player/server/getLectureWithVideos";
+import { getAllLectureIds, getChannelVideos, getLectureWithVideos } from "@/features/player/server/getLectureWithVideos";
 import { SectionHeader } from "@/shared/ui/SectionHeader";
 import { CardGridSkeleton } from "@/shared/ui/Skeleton";
 
@@ -28,6 +28,7 @@ async function LearningContent({ params }: Pick<Props, "params">) {
   if (!detail) notFound();
   const { lecture, mainCategory, subCategory, videos } = detail;
   const main = await getMainCategory(mainCategory.slug);
+  const channelVideos = await getChannelVideos(detail);
   const related = main ? await getRelatedLectures(main, subCategory.id, lecture.id) : [];
 
   return (
@@ -41,8 +42,8 @@ async function LearningContent({ params }: Pick<Props, "params">) {
       />
       {videos.length > 0 ? (
         // ?v= is read only in the browser, inside this boundary, so the page stays prerendered.
-        <Suspense fallback={<LearningViewFallback lecture={lecture} videos={videos} />}>
-          <LearningView lecture={lecture} videos={videos} />
+        <Suspense fallback={<LearningViewFallback lecture={lecture} videos={videos} channelVideos={channelVideos} />}>
+          <LearningView lecture={lecture} videos={videos} channelVideos={channelVideos} />
         </Suspense>
       ) : (
         <EmptyState sticker="empty" title="이 강의에는 아직 등록된 영상이 없습니다." />

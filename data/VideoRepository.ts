@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 import { supabase } from "@/shared/lib/supabase";
-import type { Difficulty, LectureDetail } from "@/shared/domain/types";
+import type { ChannelVideo, Difficulty, LectureDetail } from "@/shared/domain/types";
 
 interface LectureDetailRow {
   id: number;
@@ -83,4 +83,37 @@ export async function findLectureDetail(lectureId: number): Promise<LectureDetai
       },
     })),
   };
+}
+
+interface ChannelVideoRow {
+  channel_id: number;
+  lecture_id: number;
+  youtube_video_id: string;
+  title: string;
+  duration_sec: number;
+  lecture: { title: string };
+}
+
+/** Every video of the given channels, newest lecture last, for the channel card on the Learning page. */
+export async function findVideosByChannels(channelIds: number[]): Promise<ChannelVideo[]> {
+  "use cache";
+  cacheLife("hours");
+
+  if (channelIds.length === 0) return [];
+  const { data, error } = await supabase
+    .from("video")
+    .select("channel_id, lecture_id, youtube_video_id, title, duration_sec, lecture(title)")
+    .in("channel_id", channelIds)
+    .order("lecture_id")
+    .order("learning_order")
+    .returns<ChannelVideoRow[]>();
+  if (error) throw error;
+  return data.map((v) => ({
+    channelId: v.channel_id,
+    lectureId: v.lecture_id,
+    lectureTitle: v.lecture.title,
+    youtubeVideoId: v.youtube_video_id,
+    title: v.title,
+    durationSec: v.duration_sec,
+  }));
 }
