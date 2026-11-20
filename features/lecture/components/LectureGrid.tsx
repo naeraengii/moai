@@ -13,17 +13,3 @@ export function LectureGrid({ lectures }: { lectures: LectureCardData[] }) {
   );
 }
 
-/** One horizontal, scrollable row of cards (used for the overview pages). */
-export function LectureRow({ lectures }: { lectures: LectureCardData[] }) {
-  return (
-    <div className="-mx-4 overflow-x-auto px-4 pb-2 md:-mx-8 md:px-8">
-      <ul className="flex w-max gap-4">
-        {lectures.map((lecture) => (
-          <li key={lecture.id} className="w-[72vw] max-w-[300px] shrink-0 sm:w-[260px] lg:w-[280px]">
-            <LectureCard lecture={lecture} />
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
