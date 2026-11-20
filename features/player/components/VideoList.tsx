@@ -87,7 +87,7 @@ export function VideoList({ videos, current, onSelect }: VideoListProps) {
 
   return (
     <section className="flex flex-col gap-3 lg:max-h-[calc(100vh-124px)]">
-      <header className="flex flex-col gap-3 rounded-[20px] bg-[var(--color-bg-neutral-weak)] px-5 pt-5 pb-5">
+      <header className="flex flex-col gap-3 rounded-[20px] border border-[var(--color-stroke-neutral-muted)] bg-[var(--color-bg-layer-default)] px-5 pt-5 pb-5">
         <div className="flex items-end justify-between gap-3">
           <div className="flex min-w-0 flex-col gap-1">
             <h2 className="text-[17px] leading-6 font-bold">강의 목차</h2>
@@ -111,7 +111,7 @@ export function VideoList({ videos, current, onSelect }: VideoListProps) {
           aria-valuemin={1}
           aria-valuemax={videos.length}
           aria-valuenow={index + 1}
-          className="h-1.5 overflow-hidden rounded-full bg-[var(--color-stroke-neutral-muted)] dark:bg-white/10"
+          className="h-1.5 overflow-hidden rounded-full bg-[var(--color-bg-neutral-weak)]"
         >
           <div
             className="h-full rounded-full bg-[var(--color-bg-brand-solid)] transition-[width] duration-300"
@@ -119,7 +119,7 @@ export function VideoList({ videos, current, onSelect }: VideoListProps) {
           />
         </div>
       </header>
-      <div className="flex min-h-0 flex-col overflow-hidden rounded-[20px] bg-[var(--color-bg-neutral-weak)]">
+      <div className="flex min-h-0 flex-col overflow-hidden rounded-[20px] border border-[var(--color-stroke-neutral-muted)] bg-[var(--color-bg-layer-default)]">
         <ol
           ref={listRef}
           onScroll={updateFog}
@@ -137,7 +137,7 @@ export function VideoList({ videos, current, onSelect }: VideoListProps) {
                   className={`group relative flex items-center gap-3 rounded-[14px] px-3 py-2.5 transition-colors duration-150 ${
                     active
                       ? "bg-[var(--color-bg-brand-weak)]"
-                      : "hover:bg-[var(--color-bg-layer-default)]"
+                      : "hover:bg-[var(--color-bg-neutral-weak)]"
                   }`}
                 >
                   <span
