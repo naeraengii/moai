@@ -1,5 +1,5 @@
 import { getCategoryTree } from "@/features/category/server/getCategoryTree";
-import { LectureGrid } from "@/features/lecture/components/LectureGrid";
+import { FilterableLectureGrid } from "@/features/lecture/components/FilterableLectureGrid";
 import { getLectureSections } from "@/features/lecture/server/getLectures";
 import { PageHeading } from "@/shared/ui/PageHeading";
 
@@ -14,7 +14,7 @@ export default async function DashboardPage() {
   return (
     <>
       <PageHeading title="전체 강의" sticker="all" />
-      <LectureGrid lectures={lectures} />
+      <FilterableLectureGrid lectures={lectures} />
     </>
   );
 }
