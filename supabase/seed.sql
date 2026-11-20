@@ -22,7 +22,7 @@ from (values
   ('ai-use', 'automation',  '업무 자동화',        6)
 ) as s(main_slug, slug, name, sort_order)
 join main_category m on m.slug = s.main_slug;
--- 'chatgpt' and 'data' have no lectures yet and show the empty state (FR-LL-04).
+
 
 insert into channel (name, youtube_channel_url) values
   ('양실장의 바이브코딩대학', 'https://www.youtube.com/@VibecodingUniversity'),
@@ -91,7 +91,20 @@ insert into channel (name, youtube_channel_url) values
   ('일머니', 'https://www.youtube.com/@1llMONEY'),
   ('오빠두엑셀 l 엑셀 강의 대표채널', 'https://www.youtube.com/@Oppadu'),
   ('피프', 'https://www.youtube.com/@pptpro'),
-  ('진한별의 AI 연구소', 'https://www.youtube.com/@ai.hanbyeol');
+  ('진한별의 AI 연구소', 'https://www.youtube.com/@ai.hanbyeol'),
+  ('윤자동', 'https://www.youtube.com/@yunjadong'),
+  ('시간기획자 최민정', 'https://www.youtube.com/@choiceuniverse'),
+  ('에이커, 돈이되는 AI와 이커머스', 'https://www.youtube.com/@%EC%97%90%EC%9D%B4%EC%BB%A4-%EB%8F%88%EC%9D%B4%EB%90%98%EB%8A%94AI'),
+  ('디지털거북이', 'https://www.youtube.com/@digital_turtle'),
+  ('해피AI | 이진규', 'https://www.youtube.com/@HappyAI_0612'),
+  ('박성훈의 AI Lab', 'https://www.youtube.com/@%EB%B0%95%EC%84%B1%ED%9B%88%EC%9D%98AILab'),
+  ('AI 까꿍', 'https://www.youtube.com/@ai.kkakkung'),
+  ('직장인 납득이의 AI 생존기', 'https://www.youtube.com/@%EB%82%A9%EB%93%9D%EC%9D%B4%EC%9D%98AI%EC%83%9D%EC%A1%B4%EA%B8%B0'),
+  ('엄필승, 셀러들의 길잡이', 'https://www.youtube.com/@1000_money'),
+  ('라이프해커,자청', 'https://www.youtube.com/@jachung__'),
+  ('코드깎는노인', 'https://www.youtube.com/@CodingArtisan'),
+  ('은정쌤의 AI 수업', 'https://www.youtube.com/@eunjeong_ai'),
+  ('A알', 'https://www.youtube.com/@A%EC%95%8C-b8i');
 
 insert into lecture (sub_category_id, title, difficulty)
 select s.id, l.title, l.difficulty::difficulty
@@ -114,7 +127,12 @@ from (values
   (16, 'content', 'Claude로 영상, 광고 만들기', '초급'),
   (17, 'automation', 'SNS 마케팅 자동화', '초급'),
   (18, 'writing', 'Claude로 블로그 운영하기', '초급'),
-  (19, 'automation', '엑셀, PPT 업무 자동화', '초급')
+  (19, 'automation', '엑셀, PPT 업무 자동화', '초급'),
+  (20, 'chatgpt', 'ChatGPT 처음 시작하기', '초급'),
+  (21, 'chatgpt', 'ChatGPT Work 활용하기', '중급'),
+  (22, 'data', 'Claude로 엑셀 데이터 다루기', '초급'),
+  (23, 'codex', 'Codex 왕초보 가이드', '초급'),
+  (24, 'writing', 'AI로 보고서, 문서 쓰기', '초급')
 ) as l(n, sub_slug, title, difficulty)
 join sub_category s on s.slug = l.sub_slug
 order by l.n;
@@ -223,7 +241,25 @@ from (values
   ('엑셀, PPT 업무 자동화', 'https://www.youtube.com/@routeai', 'oQ8uAV0LrMs', 'AI 티 나는 PPT, 10분 만에 싹 바꾸는 법ㅣ클로드, 디자인 시스템, skills', 682, 'PPT 만들어주는 AI 쓰는데 아쉬움 많았다면 이렇게 바꿔보세요!', 2),
   ('엑셀, PPT 업무 자동화', 'https://www.youtube.com/@pptpro', 'zNItyoQhLdY', '앞으로 PPT는 직접 안 만들 겁니다', 1128, '비즈니스 · 강의 문의', 3),
   ('엑셀, PPT 업무 자동화', 'https://www.youtube.com/@ai.hanbyeol', '_6bBV09r58Y', '(26년 6월 업데이트) 클로드 Skills로 AI 티 안 나는 고퀄 PPT 만드는 방법 | 프롬프트 무료제공', 765, '클로드로 AI 티 안나는 PPT 만드는 방법. 이렇게 따라하시면 됩니다!', 4),
-  ('엑셀, PPT 업무 자동화', 'https://www.youtube.com/@WonkaAI', 'Jpt954vPdPQ', '아직도 파워포인트로 한땀한땀 PPT 만드세요? 이러면 진짜 손해입니다 (ft. 클로드 코드)', 1150, '"PPT 만드느라 템플릿 사이트만 1시간씩 뒤진 적, 있으시죠?"', 5)
+  ('엑셀, PPT 업무 자동화', 'https://www.youtube.com/@WonkaAI', 'Jpt954vPdPQ', '아직도 파워포인트로 한땀한땀 PPT 만드세요? 이러면 진짜 손해입니다 (ft. 클로드 코드)', 1150, '"PPT 만드느라 템플릿 사이트만 1시간씩 뒤진 적, 있으시죠?"', 5),
+  ('ChatGPT 처음 시작하기', 'https://www.youtube.com/@yunjadong', 'uXKWCO-9DVo', '챗GPT 왕초보 탈출하기 | 가입부터 요금제, 화면 하나하나, 질문 잘하는 법까지', 1242, 'ChatGPT를 처음 쓰는 분을 위한 웹(chatgpt.com) 사용 설명서입니다.', 1),
+  ('ChatGPT 처음 시작하기', 'https://www.youtube.com/@ZZIKBOT', 'mDNUQq2OnOA', '2026년 챗GPT 30분 올인원 강의 (Chat GPT)', 1866, '챗GPT 사용이 익숙하지 않은 분들은 5편의 영상을 순서대로 시청하는걸 추천드립니다!', 2),
+  ('ChatGPT 처음 시작하기', 'https://www.youtube.com/@choiceuniverse', 'CAZQSZjNcN4', '미친 업뎃 챗GPT 10가지 활용법 | 이렇게만 써도 생산성 10배 (무료 프롬프트 제공)', 1145, '챗GPT에 질문만 하고 계셨나요? 이번에 미친 업데이트 덕분에 어렵고 귀찮은 일들을 잘 해내고 있어요!', 3),
+  ('ChatGPT Work 활용하기', 'https://www.youtube.com/@routeai', 'zoBq-W46Fz8', '(26년 9월 최신) 챗GPT Work 12분이면 신세계 열립니다ㅣ회의록·메일·자료 조사까지 알아서!', 735, '아직도 일반 채팅 쓰세요? 챗GPT Work 모드 12분이면 신세계 열립니다', 1),
+  ('ChatGPT Work 활용하기', 'https://www.youtube.com/@jayychoii', '-qNPPDEEExQ', 'ChatGPT Work 완벽 가이드, 세팅부터 자동화까지 이 영상 하나로 끝납니다', 956, 'ChatGPT Work, 아직 채팅처럼 쓰고 계신가요?', 2),
+  ('ChatGPT Work 활용하기', 'https://www.youtube.com/@%EC%97%90%EC%9D%B4%EC%BB%A4-%EB%8F%88%EC%9D%B4%EB%90%98%EB%8A%94AI', '0CNv4dt8D5w', '퇴근시간이 빨라지는 챗지피티 워크 최신 활용법 10가지 (무료 프롬프트 공유) | ChatGPT Work, GPT-6 Astra', 1025, '️ 챗지피티의 최신 PPT 제작법 바로보기 ️', 3),
+  ('ChatGPT Work 활용하기', 'https://www.youtube.com/@digital_turtle', '5eVurtxDNt0', '챗지피티 워크 실전 활용법｜ChatGPT Work 초보자 가이드 (엑셀,PPT,웹사이트까지)', 1775, '디지털거북이 신간! 『챗GPT·제미나이·클로드까지 모두를 위한 AI』 구매링크', 4),
+  ('Claude로 엑셀 데이터 다루기', 'https://www.youtube.com/@HappyAI_0612', 'ZiYF5_gbIv4', '퇴근시간 1시간 당겨주는 클로드 엑셀 업무자동화 비법! (무료 프롬프트 제공)', 515, '아직도 엑셀 파일을 하나씩 열고, 복사하고, 숫자를 계산하고, 보고서까지 직접 작성하시나요?', 1),
+  ('Claude로 엑셀 데이터 다루기', 'https://www.youtube.com/@%EB%B0%95%EC%84%B1%ED%9B%88%EC%9D%98AILab', 'rATwN691Mhk', '클로드 하나로10분만에 엑셀 자동화 신세계가 열립니다ㅣ스타트업 8년 운영 노하우', 617, '엑셀 파일 하나로 보고서부터 PPT·대시보드까지, 클로드로 반복 업무를 줄여보세요', 2),
+  ('Claude로 엑셀 데이터 다루기', 'https://www.youtube.com/@ai.kkakkung', 'rumdwQG0sWE', '클로드로 엑셀 데이터 분석부터 보고서까지 한방에 끝내기 | Claude for M365 (Excel, PPT)', 490, '클로드에게 엑셀 데이터를 물어보고, 답변을 다시 복사해서 PPT에 붙여넣고 계신가요?', 3),
+  ('Claude로 엑셀 데이터 다루기', 'https://www.youtube.com/@%EB%82%A9%EB%93%9D%EC%9D%B4%EC%9D%98AI%EC%83%9D%EC%A1%B4%EA%B8%B0', '-o6m4Ta4kiM', '2026년 직장인 필수 업무 자동화! 클로드 AI로 엑셀 데이터 분석부터 시각화까지 끝내는 법', 519, '영상에서 소개된 ''칼퇴를 부르는 데이터 분석! 클로드 맞춤형 엑셀 자동화 및 함수 생성 AI 프롬프트'' 복사하기:', 4),
+  ('Codex 왕초보 가이드', 'https://www.youtube.com/@1000_money', 'tGhr09DvKsE', 'AI 자동화, 코덱스 왕초보 사용법 (10분 완성)', 1108, '요즘 제가 온라인 판매에 쓰는 시간은 4시간 정도입니다. 하루가 아니라 일주일에요.', 1),
+  ('Codex 왕초보 가이드', 'https://www.youtube.com/@jachung__', 'rZBz9jehE88', '아무도 알려준 적 없을 겁니다. 2027 왕초보 GPT 코덱스 쉽게정복 (흔한 내용 )', 1746, '무료 3시간 AI 특강 | 12월 라이브 예정', 2),
+  ('Codex 왕초보 가이드', 'https://www.youtube.com/@yunjadong', 'AjeYdnqMyAs', '윤AI가 알려주는 코덱스 기초편', 1332, '코덱스를 설치했는데 무엇부터 눌러야 할지 모르는 분, 개발은 몰라도 반복 업무를 AI에게 맡기고 싶은 직장인을 위한 코덱스 기초 10강입니다.', 3),
+  ('Codex 왕초보 가이드', 'https://www.youtube.com/@CodingArtisan', 'zmpXdQmLeYA', '코덱스 1시간 마스터 | 바이브코딩 완전 초보자용', 4129, 'Codex를 설치는 했는데 까만 화면 앞에서 멈춰 있었나요? 매일 쓰면서도 이게 맞는 사용법인지 확신이 없었다면, 이 영상을 처음부터 따라 해 보세요.', 4),
+  ('AI로 보고서, 문서 쓰기', 'https://www.youtube.com/@eunjeong_ai', 'Z6Ye6letB4g', '한글 보고서 아직도 직접 쓰세요? 클로드로 회사 양식 그대로 완성', 332, '회의는 끝났는데 그 내용을 회사 보고서 양식에 옮겨 적고 계신가요?', 1),
+  ('AI로 보고서, 문서 쓰기', 'https://www.youtube.com/@A%EC%95%8C-b8i', 'b4ypAWFq8nc', '일잘러의 AI 보고서 작성 비법 | 2시간이 30분으로 줄어드는 비결', 447, 'AI로 보고서 작성, 정말 빠를까요? AI를 활용해 보고서를 효과적으로 완성하는 방법을 알려드립니다. 자료 수집부터 톤 조정까지, 단계별 접근으로 시간을 절약하고 결과물의 품질을 높이는 팁을 제시합니다. A알의 유익한 영상, 구독과 좋아요, 댓글 부탁드립니다!', 2),
+  ('AI로 보고서, 문서 쓰기', 'https://www.youtube.com/@pptpro', 'wQ3GftyQ1aY', '문서작업을 100% AI에게 맡기는 방법', 519, 'AI로 감독만 하시면 됩니다.', 3)
 ) as v(lecture_title, channel_url, youtube_video_id, title, duration_sec, description, learning_order)
 join lecture l on l.title = v.lecture_title
 join channel c on c.youtube_channel_url = v.channel_url
