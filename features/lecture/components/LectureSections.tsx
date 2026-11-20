@@ -6,11 +6,9 @@ import { LectureGrid } from "./LectureGrid";
 export function LectureSections({
   mainSlug,
   sections,
-  showMoreLinks = true,
 }: {
   mainSlug: string;
   sections: LectureSection[];
-  showMoreLinks?: boolean;
 }) {
   return (
     <div className="flex flex-col gap-10">
@@ -19,7 +17,7 @@ export function LectureSections({
           <SectionHeader
             as="h3"
             title={subCategory.name}
-            href={showMoreLinks ? `/dashboard/${mainSlug}/${subCategory.slug}` : undefined}
+            href={`/dashboard/${mainSlug}/${subCategory.slug}`}
             linkLabel="더보기"
           />
           {lectures.length > 0 ? (
