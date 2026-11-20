@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Video } from "@/shared/domain/types";
-import { formatDuration, thumbnailUrl } from "@/shared/lib/youtube";
+import { formatDuration, formatTotalDuration, thumbnailUrl } from "@/shared/lib/youtube";
 import { VideoLink } from "./VideoLink";
 
 interface VideoListProps {
@@ -26,13 +26,24 @@ function PlayingBars() {
   );
 }
 
+function PlayGlyph({ size }: { size: number }) {
+  return (
+    <svg aria-hidden width={size} height={size} viewBox="0 0 16 16" fill="currentColor">
+      <path d="M5 3.4v9.2a.6.6 0 0 0 .92.5l7.2-4.6a.6.6 0 0 0 0-1L5.92 2.9A.6.6 0 0 0 5 3.4Z" />
+    </svg>
+  );
+}
+
 /**
- * Playlist panel styled after SEED List: List Header with a progress bar, List Items with a
- * thumbnail prefix (Image Frame), title and detail, a highlighted current item, and Scroll Fog
+ * Playlist panel styled after SEED List: a List Header with remaining time and a segmented
+ * progress bar, then List Items laid out as a stepper (numbered dots joined by a line) with a
+ * thumbnail, title and channel. The current item is highlighted; Scroll Fog marks hidden items
  * at the edges of the scroll area (FR-VW-01, FR-VW-02).
  */
 export function VideoList({ videos, current, onSelect }: VideoListProps) {
-  const position = videos.indexOf(current) + 1;
+  const index = videos.indexOf(current);
+  const remaining = videos.slice(index);
+  const remainingSec = remaining.reduce((sum, v) => sum + v.durationSec, 0);
   const listRef = useRef<HTMLOListElement>(null);
   const [fog, setFog] = useState({ top: false, bottom: false });
 
@@ -60,75 +71,103 @@ export function VideoList({ videos, current, onSelect }: VideoListProps) {
   })`;
 
   return (
-    <section className="flex flex-col overflow-hidden rounded-[16px] border border-[var(--color-stroke-neutral-muted)] bg-[var(--color-bg-layer-default)] lg:max-h-[calc(100vh-124px)]">
-      <header className="flex flex-col gap-3 px-4 pt-4 pb-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-[16px] leading-[22px] font-bold">강의 목차</h2>
-          <span className="text-[14px] text-[color:var(--color-fg-neutral-subtle)] tabular-nums">
-            <span className="font-semibold text-[color:var(--color-fg-neutral)]">{position}</span> / {videos.length}
-          </span>
+    <section className="flex flex-col overflow-hidden rounded-[20px] border border-[var(--color-stroke-neutral-muted)] bg-[var(--color-bg-layer-default)] lg:max-h-[calc(100vh-124px)]">
+      <header className="flex flex-col gap-3 border-b border-[var(--color-stroke-neutral-muted)] px-5 pt-5 pb-4">
+        <div className="flex items-end justify-between gap-3">
+          <div className="flex min-w-0 flex-col gap-1">
+            <h2 className="text-[17px] leading-6 font-bold">강의 목차</h2>
+            <p className="text-[13px] text-[color:var(--color-fg-neutral-subtle)] tabular-nums">
+              {remaining.length > 1
+                ? `남은 영상 ${remaining.length - 1}개 · ${formatTotalDuration(remainingSec)} 남음`
+                : "마지막 영상입니다"}
+            </p>
+          </div>
+          <p className="shrink-0 text-[13px] text-[color:var(--color-fg-neutral-subtle)] tabular-nums">
+            <span className="text-[20px] leading-6 font-bold text-[color:var(--color-fg-neutral)]">{index + 1}</span>
+            <span className="mx-0.5">/</span>
+            {videos.length}
+          </p>
         </div>
         <div
           role="progressbar"
           aria-label="강의 진행 위치"
           aria-valuemin={1}
           aria-valuemax={videos.length}
-          aria-valuenow={position}
-          className="h-1 overflow-hidden rounded-full bg-[var(--color-bg-neutral-weak)]"
+          aria-valuenow={index + 1}
+          className="flex gap-1"
         >
-          <div
-            className="h-full rounded-full bg-[var(--color-bg-brand-solid)] transition-[width] duration-300"
-            style={{ width: `${(position / videos.length) * 100}%` }}
-          />
+          {videos.map((v, i) => (
+            <span
+              key={v.id}
+              className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${
+                i <= index ? "bg-[var(--color-bg-brand-solid)]" : "bg-[var(--color-bg-neutral-weak)]"
+              }`}
+            />
+          ))}
         </div>
       </header>
       <ol
         ref={listRef}
         onScroll={updateFog}
         style={{ maskImage: fogMask, WebkitMaskImage: fogMask }}
-        className="flex flex-col overflow-y-auto overscroll-contain px-1.5 pb-1.5"
+        className="flex flex-col overflow-y-auto overscroll-contain p-2"
       >
-        {videos.map((video) => {
+        {videos.map((video, i) => {
           const active = video === current;
+          const last = i === videos.length - 1;
           return (
-            <li key={video.id}>
+            <li key={video.id} className="relative">
+              {/* Stepper line joining this dot to the next one */}
+              {!last && (
+                <span
+                  aria-hidden
+                  className="absolute top-[calc(50%+14px)] bottom-[calc(-50%+14px)] left-[25px] w-px bg-[var(--color-stroke-neutral-muted)]"
+                />
+              )}
               <VideoLink
                 video={video}
                 onSelect={onSelect}
                 aria-current={active ? "true" : undefined}
-                className={`group flex items-start gap-2.5 rounded-[10px] px-2 py-2.5 transition-colors duration-150 ${
+                className={`group relative flex items-center gap-3 rounded-[14px] px-3 py-2.5 transition-colors duration-150 ${
                   active ? "bg-[var(--color-bg-brand-weak)]" : "hover:bg-[var(--color-bg-neutral-weak)]"
                 }`}
               >
                 <span
-                  className={`w-5 shrink-0 self-center text-center text-[13px] tabular-nums ${
-                    active ? "font-bold text-[color:var(--color-fg-brand)]" : "text-[color:var(--color-fg-neutral-subtle)]"
+                  className={`relative z-10 flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full text-[12px] font-semibold tabular-nums transition-colors ${
+                    active
+                      ? "bg-[var(--color-bg-brand-solid)] text-[color:var(--color-fg-on-brand-solid)]"
+                      : "border border-[var(--color-stroke-neutral-muted)] bg-[var(--color-bg-layer-default)] text-[color:var(--color-fg-neutral-subtle)] group-hover:border-[var(--color-stroke-neutral-weak)] group-hover:text-[color:var(--color-fg-neutral)]"
                   }`}
                 >
-                  {video.learningOrder}
+                  {active ? <PlayGlyph size={12} /> : video.learningOrder}
                 </span>
-                <span className="relative w-[112px] shrink-0 transition-transform duration-150 group-active:scale-[0.98]">
+                <span className="relative w-[104px] shrink-0 overflow-hidden rounded-[8px] transition-transform duration-150 group-active:scale-[0.98]">
                   {/* eslint-disable-next-line @next/next/no-img-element -- plain <img> keeps Vercel image optimization quota unused */}
                   <img
                     src={thumbnailUrl(video.youtubeVideoId) ?? undefined}
                     alt=""
                     loading="lazy"
-                    className="aspect-video w-full rounded-[8px] bg-[var(--color-bg-neutral-weak)] object-cover"
+                    className="aspect-video w-full bg-[var(--color-bg-neutral-weak)] object-cover"
                   />
                   <span className="pointer-events-none absolute inset-0 rounded-[8px] border border-black/[0.06] dark:border-white/10" />
+                  {!active && (
+                    <span className="absolute inset-0 flex items-center justify-center bg-black/35 text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+                      <PlayGlyph size={20} />
+                    </span>
+                  )}
                   <span className="absolute right-1 bottom-1 rounded-[4px] bg-black/75 px-1 text-[11px] leading-4 font-medium text-white tabular-nums">
                     {formatDuration(video.durationSec)}
                   </span>
                 </span>
-                <span className="flex min-w-0 flex-col gap-0.5 pr-1 transition-transform duration-150 group-active:scale-[0.98]">
+                <span className="flex min-w-0 flex-1 flex-col gap-1 transition-transform duration-150 group-active:scale-[0.98]">
                   <span
-                    className={`line-clamp-2 text-[14px] leading-5 ${
-                      active ? "font-semibold text-[color:var(--color-fg-neutral)]" : "text-[color:var(--color-fg-neutral)]"
+                    className={`line-clamp-2 text-[14px] leading-5 text-[color:var(--color-fg-neutral)] ${
+                      active ? "font-semibold" : ""
                     }`}
                   >
                     {video.title}
                   </span>
-                  <span className="flex min-w-0 items-center gap-1 text-[13px] leading-[18px] text-[color:var(--color-fg-neutral-subtle)]">
+                  <span className="flex min-w-0 items-center gap-1 text-[12px] leading-4 text-[color:var(--color-fg-neutral-subtle)]">
                     {active && (
                       <>
                         <span className="flex shrink-0 items-center gap-1 font-semibold text-[color:var(--color-fg-brand)]">
