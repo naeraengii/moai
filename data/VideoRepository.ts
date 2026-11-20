@@ -24,7 +24,7 @@ interface LectureDetailRow {
     duration_sec: number;
     description: string;
     learning_order: number;
-    channel: { id: number; name: string; youtube_channel_url: string };
+    channel: { id: number; name: string; youtube_channel_url: string; thumbnail_url: string | null };
   }[];
 }
 
@@ -40,7 +40,7 @@ export async function findLectureDetail(lectureId: number): Promise<LectureDetai
        sub_category(id, main_category_id, slug, name, sort_order,
          main_category(id, slug, name, sort_order)),
        video(id, lecture_id, youtube_video_id, title, duration_sec, description, learning_order,
-         channel(id, name, youtube_channel_url))`,
+         channel(id, name, youtube_channel_url, thumbnail_url))`,
     )
     .eq("id", lectureId)
     .order("learning_order", { referencedTable: "video" })
@@ -79,6 +79,7 @@ export async function findLectureDetail(lectureId: number): Promise<LectureDetai
         id: v.channel.id,
         name: v.channel.name,
         youtubeChannelUrl: v.channel.youtube_channel_url,
+        thumbnailUrl: v.channel.thumbnail_url,
       },
     })),
   };

@@ -23,6 +23,7 @@ export interface Channel {
   id: number;
   name: string;
   youtubeChannelUrl: string;
+  thumbnailUrl: string | null;
 }
 
 export interface Lecture {

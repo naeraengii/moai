@@ -1,5 +1,6 @@
 import type { Video } from "@/shared/domain/types";
 import { formatDuration, isPlaceholderVideo, watchUrl } from "@/shared/lib/youtube";
+import { Avatar } from "@/shared/ui/Avatar";
 import { ButtonLink } from "@/shared/ui/Button";
 import { Icon } from "@/shared/ui/Icon";
 
@@ -20,12 +21,7 @@ export function VideoInfo({ video, order, total }: { video: Video; order: number
           rel="noopener noreferrer"
           className="group flex min-w-0 items-center gap-2.5"
         >
-          <span
-            aria-hidden
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-bg-neutral-weak)] text-[14px] font-semibold text-[color:var(--color-fg-neutral-muted)]"
-          >
-            {video.channel.name.slice(0, 1)}
-          </span>
+          <Avatar src={video.channel.thumbnailUrl} name={video.channel.name} />
           <span className="flex min-w-0 flex-col">
             <span className="text-[12px] text-[color:var(--color-fg-placeholder)]">출처</span>
             <span className="truncate text-[14px] font-medium group-hover:underline">{video.channel.name}</span>

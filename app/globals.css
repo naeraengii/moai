@@ -207,3 +207,14 @@ body {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* "재생 중" bars in the Learning page playlist */
+@keyframes playing-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
