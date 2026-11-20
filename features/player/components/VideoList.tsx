@@ -96,11 +96,18 @@ export function VideoList({ videos, current, onSelect }: VideoListProps) {
                 video={video}
                 onSelect={onSelect}
                 aria-current={active ? "true" : undefined}
-                className={`group flex items-start gap-3 rounded-[10px] px-2.5 py-2.5 transition-colors duration-150 ${
+                className={`group flex items-start gap-2.5 rounded-[10px] px-2 py-2.5 transition-colors duration-150 ${
                   active ? "bg-[var(--color-bg-brand-weak)]" : "hover:bg-[var(--color-bg-neutral-weak)]"
                 }`}
               >
-                <span className="relative w-[120px] shrink-0 transition-transform duration-150 group-active:scale-[0.98]">
+                <span
+                  className={`w-5 shrink-0 self-center text-center text-[13px] tabular-nums ${
+                    active ? "font-bold text-[color:var(--color-fg-brand)]" : "text-[color:var(--color-fg-neutral-subtle)]"
+                  }`}
+                >
+                  {video.learningOrder}
+                </span>
+                <span className="relative w-[112px] shrink-0 transition-transform duration-150 group-active:scale-[0.98]">
                   {/* eslint-disable-next-line @next/next/no-img-element -- plain <img> keeps Vercel image optimization quota unused */}
                   <img
                     src={thumbnailUrl(video.youtubeVideoId) ?? undefined}
@@ -122,15 +129,15 @@ export function VideoList({ videos, current, onSelect }: VideoListProps) {
                     {video.title}
                   </span>
                   <span className="flex min-w-0 items-center gap-1 text-[13px] leading-[18px] text-[color:var(--color-fg-neutral-subtle)]">
-                    {active ? (
-                      <span className="flex shrink-0 items-center gap-1 font-semibold text-[color:var(--color-fg-brand)]">
-                        <PlayingBars />
-                        재생 중
-                      </span>
-                    ) : (
-                      <span className="shrink-0 tabular-nums">{video.learningOrder}강</span>
+                    {active && (
+                      <>
+                        <span className="flex shrink-0 items-center gap-1 font-semibold text-[color:var(--color-fg-brand)]">
+                          <PlayingBars />
+                          재생 중
+                        </span>
+                        <span aria-hidden>·</span>
+                      </>
                     )}
-                    <span aria-hidden>·</span>
                     <span className="truncate">{video.channel.name}</span>
                   </span>
                 </span>
