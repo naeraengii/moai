@@ -24,3 +24,10 @@ export function formatDuration(totalSec: number): string {
   const ss = String(s).padStart(2, "0");
   return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
 }
+
+/** Lecture length for headers, e.g. "2시간 5분" or "48분". */
+export function formatTotalDuration(totalSec: number): string {
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.round((totalSec % 3600) / 60);
+  return h > 0 ? `${h}시간 ${m}분` : `${m}분`;
+}

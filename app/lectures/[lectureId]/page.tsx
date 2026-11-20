@@ -35,8 +35,8 @@ async function LearningContent({ params }: Pick<Props, "params">) {
       />
       {videos.length > 0 ? (
         // ?v= is read only in the browser, inside this boundary, so the page stays prerendered.
-        <Suspense fallback={<LearningViewFallback videos={videos} difficulty={lecture.difficulty} />}>
-          <LearningView videos={videos} difficulty={lecture.difficulty} />
+        <Suspense fallback={<LearningViewFallback lecture={lecture} videos={videos} />}>
+          <LearningView lecture={lecture} videos={videos} />
         </Suspense>
       ) : (
         <EmptyState sticker="empty" title="이 강의에는 아직 등록된 영상이 없습니다." />
