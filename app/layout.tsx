@@ -16,9 +16,17 @@ const pretendard = localFont({
   display: "swap",
 });
 
+// Absolute base for og:image and other metadata URLs; Vercel sets the production domain.
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: { default: "MOAI", template: "%s | MOAI" },
   description: "유튜브의 AI 무료 강의를 카테고리별로 모아 보는 곳",
+  openGraph: { siteName: "MOAI", locale: "ko_KR", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
