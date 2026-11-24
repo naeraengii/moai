@@ -17,7 +17,7 @@ export function LectureSections({
           <SectionHeader
             as="h3"
             title={subCategory.name}
-            href={`/dashboard/${mainSlug}/${subCategory.slug}`}
+            href={`/${mainSlug}/${subCategory.slug}`}
             linkLabel="더보기"
           />
           {lectures.length > 0 ? (

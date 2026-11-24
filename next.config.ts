@@ -4,9 +4,12 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  // The overview moved from /dashboard to /; keep old links (and shared previews) working.
+  // Pages used to live under /dashboard; keep old links (and shared previews) working.
   async redirects() {
-    return [{ source: "/dashboard", destination: "/", permanent: true }];
+    return [
+      { source: "/dashboard", destination: "/", permanent: true },
+      { source: "/dashboard/:path*", destination: "/:path*", permanent: true },
+    ];
   },
   turbopack: {
     rules: {

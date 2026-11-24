@@ -26,7 +26,7 @@ export function CategorySidebar({ tree }: { tree: CategoryTree[] }) {
       </Link>
 
       {tree.map((main) => {
-        const mainHref = `/dashboard/${main.slug}`;
+        const mainHref = `/${main.slug}`;
         const mainActive = pathname === mainHref;
         return (
           <div key={main.id} className="flex flex-col gap-0.5">

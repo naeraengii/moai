@@ -24,7 +24,7 @@ npm run dev                    # http://localhost:3000
 
 | 폴더 | 계층 | 내용 |
 |---|---|---|
-| `app/` | 프레젠테이션 | 라우트(`/dashboard`, `/dashboard/[main]`, `/dashboard/[main]/[sub]`, `/lectures/[lectureId]`, `/search`, `/api/search`) |
+| `app/` | 프레젠테이션 | 라우트(`/`, `/[main]`, `/[main]/[sub]`, `/lectures/[lectureId]`, `/search`, `/api/search`) |
 | `features/` | 기능 | category, lecture, search, player 모듈 (각각 `components/`, `server/`) |
 | `data/` | 데이터 접근 | Category·Lecture·Video Repository (`'use cache'` + `cacheLife('hours')`) |
 | `shared/` | 공통 | 도메인 타입, Supabase 클라이언트, YouTube 유틸, 공용 UI |

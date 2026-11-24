@@ -8,7 +8,7 @@ import { getLectureSections } from "@/features/lecture/server/getLectures";
 import { PageHeading } from "@/shared/ui/PageHeading";
 import { CardGridSkeleton } from "@/shared/ui/Skeleton";
 
-type Props = PageProps<"/dashboard/[main]">;
+type Props = PageProps<"/[main]">;
 
 export async function generateStaticParams() {
   const tree = await getCategoryTree();
@@ -17,7 +17,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const main = await getMainCategory((await params).main);
-  return { title: main?.name ?? "카테고리" };
+  return { title: main?.name ?? "페이지를 찾을 수 없습니다" };
 }
 
 async function MainCategoryContent({ params }: Pick<Props, "params">) {

@@ -9,7 +9,7 @@ import { getLecturesBySubCategory } from "@/features/lecture/server/getLectures"
 import { PageHeading } from "@/shared/ui/PageHeading";
 import { CardGridSkeleton } from "@/shared/ui/Skeleton";
 
-type Props = PageProps<"/dashboard/[main]/[sub]">;
+type Props = PageProps<"/[main]/[sub]">;
 
 export async function generateStaticParams() {
   const tree = await getCategoryTree();
@@ -19,7 +19,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { main, sub } = await params;
   const found = await getSubCategory(main, sub);
-  return { title: found?.sub.name ?? "카테고리" };
+  return { title: found?.sub.name ?? "페이지를 찾을 수 없습니다" };
 }
 
 async function SubCategoryContent({ params }: Pick<Props, "params">) {

@@ -29,8 +29,8 @@ async function LearningContent({ params }: Pick<Props, "params">) {
     <>
       <Breadcrumb
         items={[
-          { label: mainCategory.name, href: `/dashboard/${mainCategory.slug}` },
-          { label: subCategory.name, href: `/dashboard/${mainCategory.slug}/${subCategory.slug}` },
+          { label: mainCategory.name, href: `/${mainCategory.slug}` },
+          { label: subCategory.name, href: `/${mainCategory.slug}/${subCategory.slug}` },
           { label: lecture.title },
         ]}
       />
