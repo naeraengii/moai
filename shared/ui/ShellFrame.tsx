@@ -31,7 +31,7 @@ export function ShellFrame({ sidebar, search, children }: ShellFrameProps) {
           >
             <Icon name="list" size={24} />
           </button>
-          <Link href="/dashboard" className="shrink-0 text-[color:var(--color-fg-neutral)]" aria-label="MOAI 홈">
+          <Link href="/" className="shrink-0 text-[color:var(--color-fg-neutral)]" aria-label="MOAI 홈">
             <Logo className="h-4 w-[62px] md:h-5 md:w-[77px]" />
           </Link>
           <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-2 md:w-[340px] md:flex-none">

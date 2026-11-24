@@ -29,7 +29,7 @@ export function EmptyState({ title, description, sticker = "empty", showDashboar
       </div>
       {showDashboardLink && (
         <div className="flex gap-2 pt-2">
-          <ButtonLink href="/dashboard" rightIcon={<Icon name="arrow-right" size={18} />}>
+          <ButtonLink href="/" rightIcon={<Icon name="arrow-right" size={18} />}>
             전체 강의 보기
           </ButtonLink>
         </div>

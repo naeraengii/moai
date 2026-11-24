@@ -18,9 +18,9 @@ export function CategorySidebar({ tree }: { tree: CategoryTree[] }) {
   return (
     <nav aria-label="카테고리" className="flex flex-col gap-6">
       <Link
-        href="/dashboard"
-        className={itemClass(pathname === "/dashboard")}
-        aria-current={pathname === "/dashboard" ? "page" : undefined}
+        href="/"
+        className={itemClass(pathname === "/")}
+        aria-current={pathname === "/" ? "page" : undefined}
       >
         전체 강의
       </Link>
