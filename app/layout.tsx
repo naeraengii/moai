@@ -24,7 +24,7 @@ const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "MOAI", template: "%s | MOAI" },
-  description: "유튜브의 AI 무료 강의를 카테고리별로 모아 보는 곳",
+  description: "AI 무료 강의를 카테고리별로 모아, MOAI",
   openGraph: { siteName: "MOAI", locale: "ko_KR", type: "website" },
   twitter: { card: "summary_large_image" },
 };
