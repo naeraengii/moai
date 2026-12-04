@@ -6,4 +6,4 @@
 <feGaussianBlur in="edge" stdDeviation="1.2" result="sb"/><feOffset in="sb" dy="1.2" result="so"/>
 <feFlood flood-color="#000" flood-opacity="0.16"/><feComposite in2="so" operator="in" result="shadow"/>
 <feMerge><feMergeNode in="shadow"/><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge>
-</filter></defs><g filter="url(#sticker)"><path d="M36 22H60L70 54L48 84L26 54Z" fill="#1F2124" stroke-linejoin="round" stroke="#000" stroke-width="0.7"/><rect x="33" y="12" width="30" height="12" rx="4" fill="#00CE67" stroke="#000" stroke-width="0.7"/><circle cx="48" cy="52" r="5.5" fill="#00CE67"/><path d="M48 60L48 76" stroke="#4A4F57" stroke-width="3" stroke-linecap="round"/></g></svg>
+</filter></defs><g filter="url(#sticker)"><path d="M36 22H60L70 54L48 84L26 54Z" fill="#1F2124" stroke-linejoin="round" stroke="#000" stroke-width="0.7"/><rect x="33" y="12" width="30" height="12" rx="4" fill="#FA782D" stroke="#000" stroke-width="0.7"/><circle cx="48" cy="52" r="5.5" fill="#FA782D"/><path d="M48 60L48 76" stroke="#4A4F57" stroke-width="3" stroke-linecap="round"/></g></svg>

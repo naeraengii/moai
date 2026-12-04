@@ -18,16 +18,16 @@
   --color-palette-static-black: #080808;
 
   /* Primary */
-  --color-palette-green-50: #edfcf3;
-  --color-palette-green-100: #d5f9e4;
-  --color-palette-green-200: #acf3ca;
-  --color-palette-green-300: #7be7a9;
-  --color-palette-green-400: #3fdb87;
-  --color-palette-green-500: #00ce67;
-  --color-palette-green-600: #00b359;
-  --color-palette-green-700: #009148;
-  --color-palette-green-800: #006e37;
-  --color-palette-green-900: #004221;
+  --color-palette-orange-50: #fff4ed;
+  --color-palette-orange-100: #ffe6d5;
+  --color-palette-orange-200: #fec9aa;
+  --color-palette-orange-300: #fda574;
+  --color-palette-orange-400: #fb8a4b;
+  --color-palette-orange-500: #fa782d;
+  --color-palette-orange-600: #e05f17;
+  --color-palette-orange-700: #b94812;
+  --color-palette-orange-800: #933a15;
+  --color-palette-orange-900: #773215;
 
   /* Success */
   --color-palette-teal-50: #ddfdf6;
@@ -88,9 +88,9 @@
   --foreground: var(--color-palette-gray-900);
   --muted: var(--color-palette-gray-500);
   --border: var(--color-palette-gray-200);
-  --brand: var(--color-palette-green-500); /* fills only: too light for text on white */
-  --accent: var(--color-palette-green-800); /* text, links, selection (6.4:1 on white) */
-  --accent-soft: var(--color-palette-green-50);
+  --brand: var(--color-palette-orange-500); /* fills only: too light for text on white */
+  --accent: var(--color-palette-orange-800); /* text, links, selection (7.4:1 on white) */
+  --accent-soft: var(--color-palette-orange-50);
   --placeholder: var(--color-palette-gray-100);
 
 
@@ -106,11 +106,11 @@
   --color-bg-neutral-weak: var(--color-palette-gray-50);
   --color-bg-disabled: var(--color-palette-gray-100);
   --color-bg-selected: color-mix(in srgb, var(--color-palette-gray-100) 60%, var(--color-palette-static-white));
-  --color-bg-brand-solid: var(--color-palette-green-500);
-  --color-bg-brand-solid-pressed: var(--color-palette-green-600);
+  --color-bg-brand-solid: var(--color-palette-orange-500);
+  --color-bg-brand-solid-pressed: var(--color-palette-orange-600);
   --color-fg-on-brand-solid: var(--color-palette-static-white);
-  --color-bg-brand-weak: var(--color-palette-green-50);
-  --color-fg-brand: var(--color-palette-green-500);
+  --color-bg-brand-weak: var(--color-palette-orange-50);
+  --color-fg-brand: var(--color-palette-orange-500);
   --color-bg-positive-weak: var(--color-palette-teal-50);
   --color-fg-positive: var(--color-palette-teal-500);
   --color-bg-warning-weak: var(--color-palette-yellow-50);
@@ -128,10 +128,10 @@
   --foreground: var(--color-palette-gray-50);
   --muted: var(--color-palette-gray-400);
   --border: var(--color-palette-gray-700);
-  --brand: var(--color-palette-green-500);
-  --accent: var(--color-palette-green-400);
-  /* green-900 alone reads too heavy on gray-900; tint gray-900 with green-500 instead */
-  --accent-soft: color-mix(in srgb, var(--color-palette-green-500) 12%, var(--color-palette-gray-900));
+  --brand: var(--color-palette-orange-500);
+  --accent: var(--color-palette-orange-400);
+  /* orange-900 alone reads too heavy on gray-900; tint gray-900 with orange-500 instead */
+  --accent-soft: color-mix(in srgb, var(--color-palette-orange-500) 12%, var(--color-palette-gray-900));
   --placeholder: var(--color-palette-gray-800);
 
   --color-fg-neutral: var(--color-palette-gray-50);
@@ -145,8 +145,8 @@
   --color-bg-neutral-weak: var(--color-palette-gray-700);
   --color-bg-disabled: var(--color-palette-gray-800);
   --color-bg-selected: color-mix(in srgb, var(--color-palette-gray-800) 70%, var(--color-palette-gray-900));
-  --color-bg-brand-weak: color-mix(in srgb, var(--color-palette-green-500) 14%, var(--color-palette-gray-900));
-  --color-fg-brand: var(--color-palette-green-400);
+  --color-bg-brand-weak: color-mix(in srgb, var(--color-palette-orange-500) 14%, var(--color-palette-gray-900));
+  --color-fg-brand: var(--color-palette-orange-400);
   --color-bg-positive-weak: var(--color-palette-teal-950);
   --color-fg-positive: var(--color-palette-teal-300);
   --color-bg-warning-weak: var(--color-palette-yellow-950);
